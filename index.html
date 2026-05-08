@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>폴마켓 - Series Seed Round Pitch</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, sans-serif; }
+
+  :root {
+    --primary: #3182F6;
+    --primary-dark: #1A5FCC;
+    --accent: #FF7A00;
+    --success: #00C896;
+    --danger: #F04452;
+    --text-primary: #191F28;
+    --text-secondary: #8B95A1;
+    --border: #E5E8EB;
+    --bg: #F2F4F6;
+    --bg-soft: #FAFBFC;
+  }
+
+  body { background: var(--bg); color: var(--text-primary); overflow-x: hidden; }
+
+  /* ===== 슬라이드 컨테이너 ===== */
+  .slide {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    page-break-after: always;
+  }
+
+  .slide.cover { background: linear-gradient(135deg, #3182F6 0%, #1A5FCC 100%); color: white; padding: 80px; justify-content: space-between; }
+  .slide.dark { background: #191F28; color: white; }
+  .slide.accent { background: linear-gradient(135deg, #FF7A00 0%, #E56A00 100%); color: white; }
+
+  /* ===== 슬라이드 헤더 ===== */
+  .slide-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .slide-meta { display: flex; align-items: center; gap: 16px; }
+  .slide-logo { display: flex; align-items: center; gap: 8px; }
+  .slide-logo svg { width: 28px; height: 28px; }
+  .slide-logo .name { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+  .slide-section-tag { font-size: 11px; font-weight: 700; color: var(--primary); background: white; padding: 5px 12px; border-radius: 12px; letter-spacing: 1px; border: 1px solid var(--border); }
+  .slide-page-num { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+
+  .slide.dark .slide-logo .name { color: white; }
+  .slide.dark .slide-section-tag { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2); }
+  .slide.dark .slide-page-num { color: rgba(255,255,255,0.5); }
+  .slide.cover .slide-logo .name { color: white; }
+  .slide.cover .slide-page-num { color: rgba(255,255,255,0.6); }
+
+  /* ===== 타이포그래피 ===== */
+  .eyebrow { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 2px; margin-bottom: 16px; text-transform: uppercase; }
+  .slide-title { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.2; margin-bottom: 24px; }
+  .slide-subtitle { font-size: 20px; font-weight: 500; color: var(--text-secondary); line-height: 1.5; margin-bottom: 40px; max-width: 800px; }
+  .slide-content { flex: 1; }
+
+  .slide.dark .eyebrow { color: var(--accent); }
+  .slide.dark .slide-subtitle { color: rgba(255,255,255,0.7); }
+
+  /* ===== 카드 ===== */
+  .card { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  .card-dark { background: #1F2937; color: white; }
+  .card-blue { background: linear-gradient(135deg, #3182F6 0%, #1A5FCC 100%); color: white; }
+  .card-accent { background: linear-gradient(135deg, #FF7A00 0%, #E56A00 100%); color: white; }
+  .card-success { background: linear-gradient(135deg, #00C896 0%, #00A07A 100%); color: white; }
+
+  /* ===== 그리드 ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+
+  /* ===== Page 1: Cover ===== */
+  .cover-content { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+  .cover-logo-box { display: flex; align-items: center; gap: 20px; margin-bottom: 60px; }
+  .cover-tagline-main { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.25; margin-bottom: 28px; }
+  .cover-tagline-sub { font-size: 22px; font-weight: 400; color: rgba(255,255,255,0.85); line-height: 1.5; max-width: 800px; margin-bottom: 80px; }
+  .cover-en-tagline { font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 1px; font-style: italic; }
+  .cover-meta { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.2); }
+  .cover-meta-item { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .cover-meta-item strong { color: white; font-weight: 700; display: block; font-size: 16px; margin-top: 4px; }
+
+  /* ===== Page 2: One-liner ===== */
+  .oneliner-quote { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.25; margin-bottom: 60px; }
+  .oneliner-quote .highlight { color: var(--primary); }
+  .oneliner-grid { display: grid; grid-template-columns: 1fr 80px 1fr; align-items: center; gap: 30px; margin-top: 40px; }
+  .oneliner-card { background: white; border-radius: 24px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+  .oneliner-card-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); letter-spacing: 2px; margin-bottom: 16px; }
+  .oneliner-card-content { font-size: 18px; font-weight: 600; line-height: 1.6; }
+  .oneliner-arrow { font-size: 36px; color: var(--primary); text-align: center; }
+
+  /* ===== Page 3: Why Now ===== */
+  .signal-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .signal-card { background: white; border-radius: 20px; padding: 32px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .signal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--primary); }
+  .signal-num { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 2px; margin-bottom: 12px; }
+  .signal-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.3; }
+  .signal-points { font-size: 14px; line-height: 1.8; color: var(--text-primary); }
+  .signal-points li { list-style: none; padding-left: 20px; position: relative; margin-bottom: 8px; }
+  .signal-points li::before { content: '•'; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+  .signal-highlight { font-size: 32px; font-weight: 800; color: var(--primary); margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  /* ===== Page 4: The Gap ===== */
+  .gap-table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  .gap-table th { background: var(--bg); padding: 16px 20px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; }
+  .gap-table td { padding: 18px 20px; font-size: 15px; border-top: 1px solid var(--border); line-height: 1.5; }
+  .gap-table .num { width: 50px; font-weight: 800; color: var(--primary); }
+  .gap-table .lim { color: var(--danger); font-weight: 600; }
+  .gap-table .real { font-weight: 500; }
+  .gap-conclusion { background: var(--primary); color: white; padding: 32px 36px; border-radius: 16px; margin-top: 24px; }
+  .gap-conclusion .label { font-size: 11px; font-weight: 700; letter-spacing: 2px; opacity: 0.8; margin-bottom: 8px; }
+  .gap-conclusion .text { font-size: 22px; font-weight: 700; line-height: 1.5; }
+
+  /* ===== Page 5: Identity ===== */
+  .identity-wrapper { display: grid; grid-template-columns: 1fr 100px 1fr; align-items: center; gap: 30px; margin-top: 20px; }
+  .identity-card { background: white; border-radius: 24px; padding: 36px; height: 100%; }
+  .identity-card.b2c { border: 2px solid var(--primary); }
+  .identity-card.b2b { border: 2px solid var(--accent); background: #191F28; color: white; }
+  .identity-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 6px 14px; border-radius: 12px; margin-bottom: 20px; }
+  .identity-tag.b2c { background: #E8F2FF; color: var(--primary); }
+  .identity-tag.b2b { background: rgba(255,122,0,0.2); color: var(--accent); }
+  .identity-title { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 24px; }
+  .identity-list { list-style: none; }
+  .identity-list li { font-size: 15px; line-height: 2; padding-left: 24px; position: relative; }
+  .identity-list li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; }
+  .identity-card.b2c .identity-list li::before { color: var(--primary); }
+  .identity-card.b2b .identity-list li::before { color: var(--accent); }
+  .identity-arrow { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .identity-arrow svg { width: 60px; height: 60px; }
+  .identity-arrow-text { font-size: 11px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; text-align: center; line-height: 1.4; }
+
+  /* ===== Page 6: Market Size ===== */
+  .market-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .market-tab-card { background: white; border-radius: 20px; padding: 32px; }
+  .market-tab-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 6px 14px; border-radius: 12px; margin-bottom: 16px; }
+  .market-tab-tag.b2c { background: #E8F2FF; color: var(--primary); }
+  .market-tab-tag.b2b { background: #FFF0E5; color: var(--accent); }
+  .market-tab-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 24px; }
+  .market-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .market-row:last-child { border-bottom: 0; }
+  .market-row-label { font-size: 14px; color: var(--text-secondary); }
+  .market-row-value { font-size: 18px; font-weight: 700; }
+  .market-row-value.highlight { color: var(--primary); font-size: 22px; font-weight: 800; }
+  .market-note { font-size: 11px; color: var(--text-secondary); margin-top: 16px; padding: 12px; background: var(--bg); border-radius: 8px; line-height: 1.6; }
+
+  /* ===== Page 7: Persona ===== */
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .persona-card { background: white; border-radius: 20px; padding: 28px; border: 1px solid var(--border); position: relative; }
+  .persona-rank { position: absolute; top: 20px; right: 20px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 10px; background: var(--primary); color: white; }
+  .persona-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+  .persona-card:nth-child(2) .persona-avatar { background: linear-gradient(135deg, var(--accent), #E56A00); }
+  .persona-card:nth-child(3) .persona-avatar { background: linear-gradient(135deg, var(--success), #00A07A); }
+  .persona-name { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .persona-detail { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+  .persona-section { margin-bottom: 12px; }
+  .persona-label { font-size: 10px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 6px; }
+  .persona-text { font-size: 12px; line-height: 1.6; color: var(--text-primary); }
+  .persona-pain { background: #FFF5F5; padding: 8px 12px; border-radius: 8px; font-size: 11px; line-height: 1.5; color: #D32F2F; margin-bottom: 6px; }
+  .persona-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .persona-stat-item { text-align: center; }
+  .persona-stat-value { font-size: 16px; font-weight: 800; color: var(--primary); }
+  .persona-stat-label { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+  .persona-distribution { background: var(--bg); border-radius: 16px; padding: 20px; margin-top: 24px; }
+  .persona-dist-title { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 12px; }
+  .persona-dist-bars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .persona-dist-bar { background: white; padding: 10px; border-radius: 8px; }
+  .persona-dist-bar-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .persona-dist-bar-value { font-size: 14px; font-weight: 800; }
+  .persona-dist-bar-mapping { font-size: 10px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4; }
+
+  /* ===== Page 8: Solution ===== */
+  .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .solution-card { background: white; border-radius: 20px; padding: 28px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .solution-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 6px; }
+  .solution-card:nth-child(1)::before { background: var(--primary); }
+  .solution-card:nth-child(2)::before { background: var(--accent); }
+  .solution-card:nth-child(3)::before { background: var(--success); }
+  .solution-card:nth-child(4)::before { background: var(--danger); }
+  .solution-num { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--text-secondary); margin-bottom: 8px; }
+  .solution-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; line-height: 1.3; }
+  .solution-desc { font-size: 14px; line-height: 1.7; color: var(--text-primary); }
+  .solution-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; margin-top: 12px; }
+
+  /* ===== Page 9: Hook Model ===== */
+  .flow-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 30px 0 40px; }
+  .flow-step { background: white; border-radius: 12px; padding: 16px 12px; text-align: center; position: relative; }
+  .flow-step-num { font-size: 10px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .flow-step-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .flow-step-time { font-size: 10px; color: var(--text-secondary); }
+  .flow-step::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--primary); font-weight: 700; z-index: 1; }
+  .flow-step:last-child::after { display: none; }
+
+  .hook-section { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hook-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; }
+  .hook-table th { background: var(--bg); padding: 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; }
+  .hook-table td { padding: 14px 12px; font-size: 13px; border-top: 1px solid var(--border); }
+  .hook-table .strong { color: var(--success); font-weight: 700; }
+
+  .retention-card { background: white; border-radius: 16px; padding: 24px; }
+  .retention-card-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .retention-row { display: grid; grid-template-columns: 100px 1fr 80px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .retention-row:last-child { border-bottom: 0; }
+  .retention-label { font-size: 12px; color: var(--text-secondary); }
+  .retention-bars { display: flex; align-items: center; gap: 4px; height: 24px; }
+  .retention-bar-avg { background: var(--border); border-radius: 4px; height: 100%; }
+  .retention-bar-target { background: var(--success); border-radius: 4px; height: 100%; }
+  .retention-value { font-size: 13px; font-weight: 700; color: var(--success); text-align: right; }
+
+  /* ===== Page 10: BM Evolution ===== */
+  .evolution-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-top: 24px; }
+  .evolution-table th { background: var(--bg); padding: 14px 16px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; }
+  .evolution-table td { padding: 16px; font-size: 14px; border-top: 1px solid var(--border); }
+  .evolution-table .phase-num { font-weight: 800; color: var(--primary); width: 60px; }
+  .evolution-table .phase-name { font-weight: 700; }
+  .evolution-table .revenue { font-weight: 800; color: var(--success); }
+
+  .donut-section { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .donut-card { background: white; border-radius: 20px; padding: 24px; text-align: center; }
+  .donut-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .donut-canvas { max-width: 220px; margin: 0 auto; }
+  .donut-legend { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--text-secondary); }
+
+  /* ===== Page 11: Data Buyers ===== */
+  .buyers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .buyer-card { background: white; border-radius: 16px; padding: 20px; border: 1px solid var(--border); }
+  .buyer-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+  .buyer-card:nth-child(2) .buyer-icon { background: linear-gradient(135deg, var(--accent), #E56A00); }
+  .buyer-card:nth-child(3) .buyer-icon { background: linear-gradient(135deg, var(--success), #00A07A); }
+  .buyer-card:nth-child(4) .buyer-icon { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+  .buyer-card:nth-child(5) .buyer-icon { background: linear-gradient(135deg, var(--danger), #C62828); }
+  .buyer-card:nth-child(6) .buyer-icon { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+  .buyer-name { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .buyer-detail { font-size: 11px; color: var(--text-secondary); margin-bottom: 12px; }
+  .buyer-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; }
+  .buyer-row-label { color: var(--text-secondary); }
+  .buyer-row-value { font-weight: 700; }
+  .buyer-revenue { background: var(--bg); padding: 8px 12px; border-radius: 8px; margin-top: 12px; text-align: center; font-size: 13px; font-weight: 800; color: var(--success); }
+
+  .buyers-total { background: var(--primary); color: white; padding: 20px 28px; border-radius: 16px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .buyers-total-label { font-size: 14px; opacity: 0.9; }
+  .buyers-total-value { font-size: 28px; font-weight: 800; }
+
+  /* ===== Page 12: GTM ===== */
+  .gtm-phases { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .gtm-phase { background: white; border-radius: 16px; padding: 20px; position: relative; border-top: 4px solid var(--primary); }
+  .gtm-phase:nth-child(2) { border-top-color: var(--accent); }
+  .gtm-phase:nth-child(3) { border-top-color: var(--success); }
+  .gtm-phase:nth-child(4) { border-top-color: var(--danger); }
+  .gtm-phase-num { font-size: 10px; font-weight: 800; color: var(--text-secondary); letter-spacing: 1px; }
+  .gtm-phase-period { font-size: 12px; font-weight: 700; margin: 4px 0 12px; }
+  .gtm-phase-dau { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+  .gtm-phase:nth-child(2) .gtm-phase-dau { color: var(--accent); }
+  .gtm-phase:nth-child(3) .gtm-phase-dau { color: var(--success); }
+  .gtm-phase:nth-child(4) .gtm-phase-dau { color: var(--danger); }
+  .gtm-phase-list { list-style: none; font-size: 11px; line-height: 1.6; }
+  .gtm-phase-list li { padding-left: 12px; position: relative; margin-bottom: 4px; }
+  .gtm-phase-list li::before { content: '·'; position: absolute; left: 0; }
+
+  .viral-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+  .viral-item { background: white; border-radius: 12px; padding: 16px; text-align: center; }
+  .viral-num { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+  .viral-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+  .viral-desc { font-size: 10px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ===== Page 13: Financials ===== */
+  .financial-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-top: 24px; }
+  .financial-table th { background: var(--bg); padding: 14px 12px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-secondary); letter-spacing: 1px; }
+  .financial-table th:first-child { text-align: left; }
+  .financial-table td { padding: 12px; font-size: 13px; border-top: 1px solid var(--border); text-align: center; }
+  .financial-table td:first-child { text-align: left; font-weight: 600; }
+  .financial-table .row-revenue td { background: #E8F2FF; font-weight: 800; color: var(--primary); }
+  .financial-table .row-profit td { background: #E5F9F1; font-weight: 800; color: var(--success); }
+
+  .scenario-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; margin-top: 16px; }
+  .scenario-table th { background: var(--bg); padding: 12px; text-align: center; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+  .scenario-table td { padding: 12px; text-align: center; font-size: 13px; border-top: 1px solid var(--border); }
+  .scenario-table td:first-child { text-align: left; font-weight: 600; }
+  .scenario-table .col-conservative { background: #FFF5F5; }
+  .scenario-table .col-base { background: #E8F2FF; font-weight: 700; }
+  .scenario-table .col-bull { background: #E5F9F1; }
+
+  /* ===== Page 14: Defensibility ===== */
+  .defense-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .defense-card { background: white; border-radius: 16px; padding: 24px; border-left: 4px solid var(--primary); }
+  .defense-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 2px; margin-bottom: 8px; }
+  .defense-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 12px; line-height: 1.3; }
+  .defense-desc { font-size: 13px; line-height: 1.7; color: var(--text-primary); }
+
+  .barriers-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; margin-top: 16px; }
+  .barriers-table th { background: var(--bg); padding: 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+  .barriers-table td { padding: 12px; font-size: 13px; border-top: 1px solid var(--border); }
+  .barrier-strength { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .barrier-low { background: #FFE5E5; color: var(--danger); }
+  .barrier-mid { background: #FFF0E5; color: var(--accent); }
+  .barrier-high { background: #E5F9F1; color: var(--success); }
+  .barrier-vhigh { background: var(--success); color: white; }
+
+  /* ===== Page 15: Roadmap ===== */
+  .timeline { position: relative; margin-top: 24px; padding: 24px 0; }
+  .timeline::before { content: ''; position: absolute; left: 60px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { display: grid; grid-template-columns: 80px 1fr 200px; gap: 16px; align-items: center; padding: 12px 0; position: relative; }
+  .timeline-month { font-size: 13px; font-weight: 800; color: var(--text-secondary); padding: 6px 12px; background: var(--bg); border-radius: 8px; text-align: center; }
+  .timeline-item::before { content: ''; position: absolute; left: 56px; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 3px solid white; box-shadow: 0 0 0 1px var(--border); z-index: 1; }
+  .timeline-item.milestone::before { background: var(--accent); width: 16px; height: 16px; }
+  .timeline-content { background: white; padding: 16px 20px; border-radius: 12px; }
+  .timeline-title { font-size: 15px; font-weight: 700; }
+  .timeline-note { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+  .timeline-funding { font-size: 12px; font-weight: 700; color: var(--primary); text-align: right; }
+
+  .funding-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; margin-top: 24px; }
+  .funding-table th { background: var(--bg); padding: 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+  .funding-table td { padding: 14px 12px; font-size: 13px; border-top: 1px solid var(--border); }
+  .funding-table .amount { font-weight: 800; color: var(--primary); }
+  .funding-table .row-current td { background: #E8F2FF; }
+
+  /* ===== Page 16: Exit ===== */
+  .exit-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .exit-card { background: white; border-radius: 20px; padding: 28px; border: 1px solid var(--border); position: relative; }
+  .exit-card.featured { background: linear-gradient(135deg, #3182F6, #1A5FCC); color: white; }
+  .exit-num { font-size: 11px; font-weight: 800; letter-spacing: 2px; opacity: 0.7; margin-bottom: 8px; }
+  .exit-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 16px; line-height: 1.3; }
+  .exit-detail { font-size: 12px; line-height: 1.6; opacity: 0.85; margin-bottom: 16px; }
+  .exit-value { font-size: 24px; font-weight: 800; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.1); }
+  .exit-card.featured .exit-value { border-top-color: rgba(255,255,255,0.2); }
+  .exit-card:not(.featured) .exit-value { color: var(--primary); }
+
+  .roi-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; margin-top: 24px; }
+  .roi-table th { background: var(--bg); padding: 14px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  .roi-table th:first-child { text-align: left; }
+  .roi-table td { padding: 14px; text-align: center; font-size: 14px; border-top: 1px solid var(--border); }
+  .roi-table td:first-child { text-align: left; font-weight: 600; }
+  .roi-table .roi-value { font-weight: 800; font-size: 18px; color: var(--success); }
+
+  /* ===== Navigation ===== */
+  .nav-container { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: white; padding: 12px 20px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); z-index: 100; }
+  .nav-btn { background: var(--bg); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 16px; color: var(--text-primary); }
+  .nav-btn:hover { background: var(--primary); color: white; }
+  .nav-info { font-size: 13px; font-weight: 700; color: var(--text-primary); padding: 0 16px; }
+
+  /* ===== Page 9: Community Mechanism (신규) ===== */
+  .opening-quote {
+    background: white;
+    border-left: 6px solid var(--primary);
+    border-radius: 16px;
+    padding: 22px 28px;
+    margin-bottom: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .opening-quote .strike { color: var(--text-secondary); text-decoration: line-through; font-weight: 500; margin-right: 8px; }
+  .opening-quote .keyword { color: var(--primary); }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .mechanism-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #E8F2FF;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .mechanism-list { display: flex; flex-direction: column; gap: 8px; }
+  .mechanism-item {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 10px;
+    background: var(--bg);
+    border-radius: 10px;
+  }
+  .mechanism-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .mechanism-item:nth-child(2) .mechanism-icon { background: linear-gradient(135deg, var(--accent), #E56A00); }
+  .mechanism-item:nth-child(3) .mechanism-icon { background: linear-gradient(135deg, var(--success), #00A07A); }
+  .mechanism-item:nth-child(4) .mechanism-icon { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+  .mechanism-item:nth-child(5) .mechanism-icon { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+  .mechanism-name { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+  .mechanism-detail { font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+
+  .interaction-card {
+    background: linear-gradient(135deg, #191F28 0%, #2D3441 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .interaction-card .section-label { background: rgba(255,122,0,0.2); color: var(--accent); }
+  .interaction-persona {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .interaction-list { display: flex; flex-direction: column; gap: 10px; }
+  .interaction-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    align-items: start;
+  }
+  .interaction-time { font-size: 11px; font-weight: 700; color: var(--accent); padding-top: 1px; }
+  .interaction-content { font-size: 12px; line-height: 1.55; }
+  .interaction-content .highlight { color: var(--success); font-weight: 700; }
+  .interaction-content .accent-color { color: var(--accent); font-weight: 700; }
+  .interaction-summary {
+    background: rgba(0,200,150,0.15);
+    border: 1px solid rgba(0,200,150,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .interaction-summary strong { color: var(--success); font-weight: 800; }
+
+  .compare-card { background: white; border-radius: 16px; padding: 22px; }
+  .compare-table-wrapper { margin-top: 4px; }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .compare-row:last-child { border-bottom: 0; }
+  .compare-row.header {
+    border-bottom: 2px solid var(--text-primary);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .compare-existing { color: var(--text-secondary); }
+  .compare-pollmarket { color: var(--text-primary); font-weight: 600; }
+  .compare-row.header .compare-pollmarket { color: var(--primary); }
+  .compare-conclusion {
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .insight-bar {
+    background: linear-gradient(135deg, #FF7A00, #E56A00);
+    color: white;
+    border-radius: 14px;
+    padding: 16px 24px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .insight-bar-icon { font-size: 24px; flex-shrink: 0; }
+  .insight-bar-text { font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .insight-bar-text strong { font-size: 15px; }
+
+  /* Print - PDF 변환 최적화 */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body { 
+      background: white; 
+      margin: 0; 
+      padding: 0;
+      width: 297mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    
+    .slide { 
+      width: 297mm;
+      height: 210mm;
+      max-height: 210mm;
+      padding: 14mm 20mm;
+      margin: 0;
+      page-break-after: always;
+      page-break-inside: avoid;
+      break-after: page;
+      break-inside: avoid;
+      overflow: hidden;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    
+    .nav-container { display: none !important; }
+    
+    /* Cover 페이지 인쇄 색상 보존 */
+    .slide.cover { 
+      background: linear-gradient(135deg, #3182F6 0%, #1A5FCC 100%) !important;
+      color: white !important;
+    }
+    
+    /* 다크 카드들 색상 보존 */
+    .card-dark, .donut-card[style*="191F28"], .oneliner-card[style*="191F28"], 
+    .impact-box, .insight-box, .gap-conclusion, .buyers-total {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    
+    /* === 인쇄 전용 폰트 사이즈 조정 === */
+    
+    /* 슬라이드 헤더 */
+    .slide-header { margin-bottom: 16px; }
+    
+    /* 공통 타이포그래피 */
+    .eyebrow { font-size: 10px; margin-bottom: 8px; }
+    .slide-title { font-size: 28px; line-height: 1.2; margin-bottom: 12px; }
+    .slide-subtitle { font-size: 14px; line-height: 1.4; margin-bottom: 18px; }
+    
+    /* Page 1: Cover */
+    .cover-tagline-main { font-size: 38px; line-height: 1.2; margin-bottom: 18px; }
+    .cover-tagline-sub { font-size: 16px; line-height: 1.5; margin-bottom: 32px; }
+    .cover-en-tagline { font-size: 13px; }
+    .cover-meta-item { font-size: 10px; }
+    .cover-meta-item strong { font-size: 13px; }
+    .cover-logo-box svg { width: 36px !important; height: 36px !important; }
+    
+    /* Page 2: One-liner */
+    .oneliner-quote { font-size: 32px; line-height: 1.25; margin-bottom: 28px; }
+    .oneliner-card { padding: 20px; }
+    .oneliner-card-title { font-size: 10px; margin-bottom: 10px; }
+    .oneliner-card-content { font-size: 13px; line-height: 1.5; }
+    .oneliner-arrow { font-size: 28px; }
+    
+    /* Page 3: Why Now */
+    .signal-grid { gap: 12px; }
+    .signal-card { padding: 18px; }
+    .signal-num { font-size: 10px; margin-bottom: 8px; }
+    .signal-title { font-size: 16px; margin-bottom: 10px; }
+    .signal-points { font-size: 11px; line-height: 1.6; }
+    .signal-points li { margin-bottom: 4px; }
+    .signal-highlight { font-size: 24px; margin-top: 10px; padding-top: 10px; }
+    
+    /* Page 4: Gap */
+    .gap-table th, .gap-table td { padding: 10px 14px; font-size: 12px; }
+    .gap-conclusion { padding: 18px 22px; margin-top: 14px; }
+    .gap-conclusion .label { font-size: 9px; }
+    .gap-conclusion .text { font-size: 16px; }
+    
+    /* Page 5: Identity */
+    .identity-card { padding: 22px; }
+    .identity-tag { font-size: 9px; padding: 4px 10px; }
+    .identity-title { font-size: 20px; margin-bottom: 14px; }
+    .identity-list li { font-size: 12px; line-height: 1.7; padding-left: 18px; }
+    .identity-arrow svg { width: 44px !important; height: 44px !important; }
+    .identity-arrow-text { font-size: 9px; }
+    
+    /* Page 6: Market */
+    .market-tabs { gap: 14px; }
+    .market-tab-card { padding: 20px; }
+    .market-tab-tag { font-size: 9px; padding: 4px 10px; }
+    .market-tab-title { font-size: 16px; margin-bottom: 14px; }
+    .market-row { padding: 8px 0; }
+    .market-row-label { font-size: 11px; }
+    .market-row-value { font-size: 14px; }
+    .market-row-value.highlight { font-size: 16px; }
+    .market-note { font-size: 9px; padding: 8px; }
+    
+    /* Page 7: Persona */
+    .persona-grid { gap: 12px; margin-top: 14px; }
+    .persona-card { padding: 16px; }
+    .persona-rank { font-size: 9px; padding: 3px 8px; top: 14px; right: 14px; }
+    .persona-avatar { width: 44px; height: 44px; font-size: 18px; margin-bottom: 10px; }
+    .persona-name { font-size: 14px; margin-bottom: 3px; }
+    .persona-detail { font-size: 10px; margin-bottom: 10px; }
+    .persona-section { margin-bottom: 8px; }
+    .persona-label { font-size: 9px; margin-bottom: 4px; }
+    .persona-text { font-size: 10px; line-height: 1.5; }
+    .persona-pain { font-size: 9px; padding: 6px 10px; line-height: 1.4; margin-bottom: 4px; }
+    .persona-stats { gap: 6px; margin-top: 10px; padding-top: 10px; }
+    .persona-stat-value { font-size: 12px; }
+    .persona-stat-label { font-size: 9px; }
+    .persona-distribution { padding: 14px; margin-top: 14px; }
+    .persona-dist-title { font-size: 10px; margin-bottom: 8px; }
+    .persona-dist-bar { padding: 8px; }
+    .persona-dist-bar-label { font-size: 9px; }
+    .persona-dist-bar-value { font-size: 12px; }
+    .persona-dist-bar-mapping { font-size: 8px; }
+    
+    /* Page 8: Solution */
+    .solution-grid { gap: 14px; margin-top: 16px; }
+    .solution-card { padding: 18px; }
+    .solution-num { font-size: 9px; margin-bottom: 6px; }
+    .solution-title { font-size: 16px; margin-bottom: 8px; }
+    .solution-desc { font-size: 11px; line-height: 1.6; }
+    
+    /* Page 9: Hook Model */
+    .flow-steps { gap: 6px; margin: 18px 0 22px; }
+    .flow-step { padding: 10px 8px; }
+    .flow-step-num { font-size: 9px; margin-bottom: 4px; }
+    .flow-step-name { font-size: 11px; margin-bottom: 2px; }
+    .flow-step-time { font-size: 8px; }
+    .hook-section { gap: 14px; }
+    .hook-table th { padding: 8px; font-size: 9px; }
+    .hook-table td { padding: 10px 8px; font-size: 11px; }
+    .retention-card { padding: 16px; }
+    .retention-card-title { font-size: 12px; margin-bottom: 10px; }
+    .retention-row { grid-template-columns: 70px 1fr 50px; gap: 8px; }
+    .retention-label { font-size: 10px; }
+    .retention-value { font-size: 11px; }
+    .retention-bars { height: 16px; }
+    
+    /* Page 10: BM Evolution */
+    .evolution-table th { padding: 10px 12px; font-size: 10px; }
+    .evolution-table td { padding: 10px 12px; font-size: 11px; }
+    .donut-section { gap: 14px; margin-top: 14px; }
+    .donut-card { padding: 14px; }
+    .donut-title { font-size: 11px; margin-bottom: 8px; }
+    .donut-canvas { max-width: 130px !important; max-height: 130px !important; }
+    .donut-legend { font-size: 9px; line-height: 1.5; margin-top: 8px; }
+    
+    /* Page 11: Buyers */
+    .buyers-grid { gap: 10px; margin-top: 12px; }
+    .buyer-card { padding: 14px; }
+    .buyer-icon { width: 32px; height: 32px; font-size: 14px; margin-bottom: 8px; border-radius: 8px; }
+    .buyer-name { font-size: 12px; margin-bottom: 2px; }
+    .buyer-detail { font-size: 9px; margin-bottom: 8px; }
+    .buyer-row { padding: 4px 0; font-size: 9px; }
+    .buyer-revenue { padding: 6px 10px; margin-top: 8px; font-size: 11px; }
+    .buyers-total { padding: 14px 22px; margin-top: 12px; }
+    .buyers-total-label { font-size: 12px; }
+    .buyers-total-value { font-size: 22px; }
+    
+    /* Page 12: GTM */
+    .gtm-phases { gap: 10px; margin-top: 16px; }
+    .gtm-phase { padding: 14px; }
+    .gtm-phase-num { font-size: 9px; }
+    .gtm-phase-period { font-size: 10px; margin: 3px 0 8px; }
+    .gtm-phase-dau { font-size: 14px; margin-bottom: 8px; }
+    .gtm-phase-list { font-size: 9px; line-height: 1.5; }
+    .viral-grid { gap: 8px; margin-top: 14px; }
+    .viral-item { padding: 10px; }
+    .viral-num { font-size: 14px; margin-bottom: 2px; }
+    .viral-title { font-size: 10px; margin-bottom: 2px; }
+    .viral-desc { font-size: 8px; }
+    
+    /* Page 13: Financials */
+    .financial-table th { padding: 8px 10px; font-size: 10px; }
+    .financial-table td { padding: 8px 10px; font-size: 11px; }
+    .scenario-table th { padding: 8px; font-size: 9px; }
+    .scenario-table td { padding: 8px; font-size: 10px; }
+    
+    /* Page 14: Defensibility */
+    .defense-grid { gap: 10px; margin-top: 14px; }
+    .defense-card { padding: 16px; }
+    .defense-num { font-size: 9px; margin-bottom: 4px; }
+    .defense-title { font-size: 14px; margin-bottom: 6px; }
+    .defense-desc { font-size: 10px; line-height: 1.6; }
+    .barriers-table th, .barriers-table td { padding: 8px; font-size: 10px; }
+    .barrier-strength { font-size: 9px; padding: 2px 8px; }
+    
+    /* Page 15: Roadmap */
+    .timeline-item { padding: 6px 0; }
+    .timeline-month { font-size: 10px; padding: 4px 8px; }
+    .timeline-content { padding: 10px 14px; }
+    .timeline-title { font-size: 12px; }
+    .timeline-note { font-size: 9px; }
+    .timeline-funding { font-size: 10px; }
+    .funding-table th { padding: 8px; font-size: 9px; }
+    .funding-table td { padding: 8px; font-size: 11px; }
+    
+    /* Page 16: Exit */
+    .exit-grid { gap: 12px; margin-top: 14px; }
+    .exit-card { padding: 18px; }
+    .exit-num { font-size: 9px; margin-bottom: 4px; }
+    .exit-title { font-size: 14px; margin-bottom: 10px; }
+    .exit-detail { font-size: 10px; line-height: 1.5; margin-bottom: 10px; }
+    .exit-value { font-size: 18px; padding-top: 10px; }
+    .roi-table th { padding: 10px; font-size: 10px; }
+    .roi-table td { padding: 10px; font-size: 12px; }
+    .roi-table .roi-value { font-size: 15px; }
+  }
+
+  /* SVG Logo helper */
+  .logo-svg { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* APPENDIX 페이지 */
+  .appendix-tag { background: var(--text-secondary) !important; color: white !important; }
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- PAGE 1: COVER -->
+<!-- ============================================ -->
+<section class="slide cover" id="slide-1">
+  <div class="slide-header">
+    <div class="cover-logo-box" style="margin-bottom:0;">
+      <svg width="48" height="48" viewBox="0 0 48 48">
+        <rect width="48" height="48" rx="12" fill="white"/>
+        <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="#3182F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <div>
+        <div style="font-size:24px; font-weight:800; letter-spacing:-0.3px;">폴마켓</div>
+        <div style="font-size:11px; opacity:0.7; letter-spacing:2px; margin-top:2px;">POLLMARKET</div>
+      </div>
+    </div>
+    <div class="slide-page-num">01 / 17</div>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-tagline-main">
+      예측이 평판이 되고,<br>
+      평판이 집단지성 데이터 인프라가 됩니다.
+    </div>
+    <div class="cover-tagline-sub">
+      폴리마켓이 검증한 90억 달러 시장을,<br>
+      환금성 없는 평판 베팅 <strong style="color: #FFB300;">커뮤니티</strong>로 한국·동아시아에 구현합니다.
+    </div>
+    <div class="cover-en-tagline">
+      "Bet Your Reputation. Prove Your Vision."
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      ROUND
+      <strong>Series Seed</strong>
+    </div>
+    <div class="cover-meta-item">
+      DATE
+      <strong>2026년 5월</strong>
+    </div>
+    <div class="cover-meta-item">
+      CONTACT
+      <strong>founder@pollmarket.io</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 2: ONE-LINER -->
+<!-- ============================================ -->
+<section class="slide" id="slide-2">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">HOOK</span>
+    </div>
+    <div class="slide-page-num">02 / 17</div>
+  </div>
+
+  <div class="eyebrow">One-liner</div>
+  <div class="oneliner-quote">
+    폴리마켓이 만든 <span class="highlight">90억 달러 예측 시장 인프라</span>를,<br>
+    환금성 없는 평판 모델로<br>
+    <span class="highlight">한국·동아시아</span>에 구현합니다.
+  </div>
+
+  <div class="oneliner-grid">
+    <div class="oneliner-card">
+      <div class="oneliner-card-title">B2C — TO USERS</div>
+      <div class="oneliner-card-content">
+        리그·랭킹·네임드로 의견이 부딪히는<br><strong style="color:var(--primary);">한국형 예측 평판 커뮤니티</strong>
+      </div>
+    </div>
+    <div class="oneliner-arrow">⇄</div>
+    <div class="oneliner-card" style="background:#191F28; color:white; border:none;">
+      <div class="oneliner-card-title" style="color:rgba(255,255,255,0.6);">B2B — TO MARKET</div>
+      <div class="oneliner-card-content">
+        한국·동아시아 인간 집단지성의 <strong style="color:var(--accent);">글로벌 데이터 인프라</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 3: WHY NOW -->
+<!-- ============================================ -->
+<section class="slide" id="slide-3">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">HOOK</span>
+    </div>
+    <div class="slide-page-num">03 / 17</div>
+  </div>
+
+  <div class="eyebrow">Why Now</div>
+  <div class="slide-title">예측 시장이 거대 데이터 인프라로 진화하고 있습니다.</div>
+  <div class="slide-subtitle">2025년, 글로벌 시장에서 결정적 신호 3가지가 동시에 발생했습니다.</div>
+
+  <div class="signal-grid">
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 01</div>
+      <div class="signal-title">ICE의 20억 달러 베팅</div>
+      <ul class="signal-points">
+        <li>2025.10, NYSE 모회사 ICE가 폴리마켓 투자</li>
+        <li>밸류에이션 90억 달러 기록</li>
+        <li>투자 이유: "이벤트 데이터 배포 인프라"</li>
+      </ul>
+      <div class="signal-highlight">$9B</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 02</div>
+      <div class="signal-title">폴리마켓의 데이터 회사화</div>
+      <ul class="signal-points">
+        <li>RTDS(Real-Time Data Socket) 출시</li>
+        <li>Bloomberg, Grok(xAI)에 데이터 공급</li>
+        <li>매출 핵심이 거래수수료 → 데이터 라이선싱</li>
+      </ul>
+      <div class="signal-highlight">RTDS</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 03</div>
+      <div class="signal-title">Alt Data 시장 폭발</div>
+      <ul class="signal-points">
+        <li>2025년 28억 달러 → 2030년 230억 달러</li>
+        <li>95% 헤지펀드가 alt data 예산 증액</li>
+        <li>AI 회사들의 학습 데이터 수요 폭증</li>
+      </ul>
+      <div class="signal-highlight">8x</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; padding: 14px 20px; background: white; border-radius: 12px; border: 1px solid var(--border); font-size: 11px; color: var(--text-secondary); line-height: 1.7;">
+    <strong style="color: var(--text-primary); letter-spacing: 1px; font-size: 10px;">SOURCES</strong><br>
+    Bloomberg "ICE-Polymarket Investment Deal" (2025.10) · Polymarket Press Release "RTDS Launch" (2025.12) · Grand View Research "Alternative Data Market Report 2025" · AlternativeData.org "2025 Hedge Fund Alt Data Survey"
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 4: THE GAP -->
+<!-- ============================================ -->
+<section class="slide" id="slide-4">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">HOOK</span>
+    </div>
+    <div class="slide-page-num">04 / 17</div>
+  </div>
+
+  <div class="eyebrow">The Gap</div>
+  <div class="slide-title">그런데 한국에는 폴리마켓이 들어올 수 없습니다.</div>
+  <div class="slide-subtitle">바로 그 4가지 이유가 우리에게는 차별화 기회가 됩니다.</div>
+
+  <table class="gap-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>폴리마켓의 한계</th>
+        <th>한국 시장의 현실</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">01</td>
+        <td class="lim">환금성 베팅 = 사행성 규제 대상</td>
+        <td class="real">한국은 사행성 규제가 매우 엄격</td>
+      </tr>
+      <tr>
+        <td class="num">02</td>
+        <td class="lim">영어 기반, 미국 중심 콘텐츠</td>
+        <td class="real">한국 시장·문화 특화 콘텐츠 필요</td>
+      </tr>
+      <tr>
+        <td class="num">03</td>
+        <td class="lim">작전 노이즈 (4명이 3,000만 달러로 시장 왜곡 의혹)</td>
+        <td class="real">한국 데이터 구매자는 신뢰성을 최우선시</td>
+      </tr>
+      <tr>
+        <td class="num">04</td>
+        <td class="lim">CFTC 등 규제 마찰 (네바다·뉴저지 차단)</td>
+        <td class="real">글로벌 진출 시 규제 부담이 큼</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gap-conclusion">
+    <div class="label">OUR ANSWER</div>
+    <div class="text">
+      환금성 없는 평판 베팅으로 4가지 한계를 모두 우회하면서,<br>
+      폴리마켓의 데이터 인프라 진화 경로는 그대로 따라갑니다.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 5: IDENTITY -->
+<!-- ============================================ -->
+<section class="slide" id="slide-5">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">HOOK</span>
+    </div>
+    <div class="slide-page-num">05 / 17</div>
+  </div>
+
+  <div class="eyebrow">Identity · 이중 정체성</div>
+  <div class="slide-title">사용자에게는 도파민과 평판을,<br>시장에는 검증된 데이터를.</div>
+
+  <div class="identity-wrapper">
+    <div class="identity-card b2c">
+      <span class="identity-tag b2c">B2C</span>
+      <div class="identity-title">예측 평판 커뮤니티</div>
+      <ul class="identity-list">
+        <li>30~54세 남성 경제·스포츠 고관여층</li>
+        <li>환금성 없는 평판 베팅 시스템</li>
+        <li><strong>리그·랭킹·네임드의 사회적 인터랙션</strong></li>
+        <li><strong>펨코·디시 커뮤니티의 다음 진화형</strong></li>
+        <li>D30 리텐션 25%+ 목표</li>
+        <li>인간 6대 욕망 동시 자극</li>
+        <li>한국·일본·대만·베트남·북미 진출</li>
+      </ul>
+    </div>
+
+    <div class="identity-arrow">
+      <svg viewBox="0 0 60 60" fill="none">
+        <circle cx="30" cy="30" r="28" stroke="#3182F6" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M15 30 L45 30 M37 22 L45 30 L37 38" stroke="#3182F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="identity-arrow-text">사용자 풀<br>↓<br>데이터 자산<br>↓<br>매출 천장 확장</div>
+    </div>
+
+    <div class="identity-card b2b">
+      <span class="identity-tag b2b">B2B</span>
+      <div class="identity-title">집단지성 데이터 인프라</div>
+      <ul class="identity-list">
+        <li>헤지펀드, 증권사, 미디어, AI 회사 대상</li>
+        <li>데이터 라이선싱, API, 학습 데이터</li>
+        <li>폴리마켓 RTDS와 동일 모델</li>
+        <li>글로벌 alt data 시장 진입</li>
+        <li>매출 멀티플 6~10배 평가 가능</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 6: MARKET SIZE -->
+<!-- ============================================ -->
+<section class="slide" id="slide-6">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">MARKET</span>
+    </div>
+    <div class="slide-page-num">06 / 17</div>
+  </div>
+
+  <div class="eyebrow">Market Size</div>
+  <div class="slide-title">한국 80만 + 동아시아 250만 + B2B 데이터 1조 시장</div>
+  <div class="slide-subtitle">B2C 사용자 시장과 B2B 데이터 시장이 병행 성장합니다.</div>
+
+  <div class="market-tabs">
+    <div class="market-tab-card">
+      <span class="market-tab-tag b2c">B2C — USER MARKET</span>
+      <div class="market-tab-title">5년 글로벌 240만 MAU 목표</div>
+      <div class="market-row">
+        <span class="market-row-label">TAM (한국 30~54세 남성)</span>
+        <span class="market-row-value">950만명</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">SAM (경제·스포츠 고관여)</span>
+        <span class="market-row-value">250만명</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">SOM (한국 도달 가능)</span>
+        <span class="market-row-value">80만명</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">한국 5년 목표 MAU</span>
+        <span class="market-row-value highlight">60만</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">글로벌 합계 5년 MAU</span>
+        <span class="market-row-value highlight">240만</span>
+      </div>
+      <div class="market-note">
+        ※ MAU = 월 1회 이상 접속 사용자 (산업 표준)<br>
+        ※ DAU/MAU 비율 35% 가정 (틱톡 수준의 강한 의존성)
+      </div>
+    </div>
+
+    <div class="market-tab-card">
+      <span class="market-tab-tag b2b">B2B — DATA MARKET</span>
+      <div class="market-tab-title">한국 SAM 500~1,000억 / 글로벌 230억 달러</div>
+      <div class="market-row">
+        <span class="market-row-label">한국 헤지펀드 alt data</span>
+        <span class="market-row-value">500~1,500억/년</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">한국 증권사 마케팅 데이터</span>
+        <span class="market-row-value">1,000억/년</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">미디어 라이선싱</span>
+        <span class="market-row-value">200~500억/년</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">AI 학습 데이터 시장</span>
+        <span class="market-row-value">신규 폭발</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">폴마켓 한국 SAM</span>
+        <span class="market-row-value highlight">500~1,000억</span>
+      </div>
+      <div class="market-row">
+        <span class="market-row-label">글로벌 alt data (2030)</span>
+        <span class="market-row-value highlight">$23B</span>
+      </div>
+      <div class="market-note">
+        ※ Y5 데이터 사업 매출 목표: 약 370억 (전체 매출의 25%)<br>
+        ※ 95% 헤지펀드가 alt data 예산 증액 추세<br>
+        ※ 평균 데이터셋 20개 펀드 사용 (배타적 가치)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 7: PERSONAS -->
+<!-- ============================================ -->
+<section class="slide" id="slide-7">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">MARKET</span>
+    </div>
+    <div class="slide-page-num">07 / 17</div>
+  </div>
+
+  <div class="eyebrow">Target Persona</div>
+  <div class="slide-title">30~54세 남성, 25년 활성 인구의 핵심.</div>
+  <div class="slide-subtitle">세대별로 다른 페인포인트를 하나의 시스템이 해결합니다.</div>
+
+  <div class="persona-grid">
+    <div class="persona-card">
+      <span class="persona-rank">1순위</span>
+      <div class="persona-avatar">33</div>
+      <div class="persona-name">스포츠·코인 동시 추적형</div>
+      <div class="persona-detail">33세 · IT 스타트업 개발자 · 연봉 6,000만원</div>
+
+      <div class="persona-section">
+        <div class="persona-label">DAILY ROUTINE</div>
+        <div class="persona-text">출근길 토스증권+업비트, 점심 EPL/NBA 결과, 퇴근 후 디시·MLBPARK 둘러보기</div>
+      </div>
+
+      <div class="persona-section">
+        <div class="persona-label">PAIN POINT</div>
+        <div class="persona-pain">"내가 분석한 거 맞췄는데 친구 카톡방에서만 자랑하고 끝"</div>
+        <div class="persona-pain">"코인 예측은 잘하는데 기록이 안 남음"</div>
+      </div>
+
+      <div class="persona-stats">
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">6~8회</div>
+          <div class="persona-stat-label">일 앱 진입</div>
+        </div>
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">코인+스포츠</div>
+          <div class="persona-stat-label">주 베팅 카테고리</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <span class="persona-rank">2순위</span>
+      <div class="persona-avatar">43</div>
+      <div class="persona-name">정보 검증 뷰어형 직장인</div>
+      <div class="persona-detail">43세 · 대기업 과장 · 연봉 1억원</div>
+
+      <div class="persona-section">
+        <div class="persona-label">DAILY ROUTINE</div>
+        <div class="persona-text">아침 슈카월드/삼프로TV 1시간, 출퇴근 경제 뉴스 5~10건, 점심 동료들과 시장 토론</div>
+      </div>
+
+      <div class="persona-section">
+        <div class="persona-label">PAIN POINT</div>
+        <div class="persona-pain">"코스피 8천 간다는 사람도, 거품이라는 사람도 있는데 누가 맞나"</div>
+        <div class="persona-pain">"투자 결정을 못 내리고 매번 기회를 놓침"</div>
+      </div>
+
+      <div class="persona-stats">
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">3~5회</div>
+          <div class="persona-stat-label">앱 진입 (뷰어)</div>
+        </div>
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">분포 확인</div>
+          <div class="persona-stat-label">주 활동 (50%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <span class="persona-rank">3순위</span>
+      <div class="persona-avatar">52</div>
+      <div class="persona-name">시장감각 과시형 베테랑</div>
+      <div class="persona-detail">52세 · 중견기업 부장 · 자산 5억+</div>
+
+      <div class="persona-section">
+        <div class="persona-label">DAILY ROUTINE</div>
+        <div class="persona-text">매일 KB증권+네이버증권 분단위, 점심 동료들과 종목 이야기, 카톡방 5~6개 토론</div>
+      </div>
+
+      <div class="persona-section">
+        <div class="persona-label">PAIN POINT</div>
+        <div class="persona-pain">"20년 투자했는데 내 시장 감각의 객관 데이터 없음"</div>
+        <div class="persona-pain">"동료들에게 자랑은 하는데 '말로만' 인상"</div>
+      </div>
+
+      <div class="persona-stats">
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">5~10회</div>
+          <div class="persona-stat-label">일 앱 진입</div>
+        </div>
+        <div class="persona-stat-item">
+          <div class="persona-stat-value">대형주+환율</div>
+          <div class="persona-stat-label">주 베팅 카테고리</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona-distribution">
+    <div class="persona-dist-title">한국 30~54세 남성 950만 명 · 세대별 인구 분포 + B2B 데이터 가치 매핑</div>
+    <div class="persona-dist-bars">
+      <div class="persona-dist-bar">
+        <div class="persona-dist-bar-label">30대 · 약 300만 (32%)</div>
+        <div class="persona-dist-bar-value">베팅 헤비 사용자</div>
+        <div class="persona-dist-bar-mapping">→ AI 회사, 핀테크, 암호화폐 거래소</div>
+      </div>
+      <div class="persona-dist-bar">
+        <div class="persona-dist-bar-label">40대 · 약 340만 (36%)</div>
+        <div class="persona-dist-bar-value">광고 노출 + 뷰어</div>
+        <div class="persona-dist-bar-mapping">→ 증권사 마케팅, 경제 미디어</div>
+      </div>
+      <div class="persona-dist-bar">
+        <div class="persona-dist-bar-label">50대 · 약 310만 (32%)</div>
+        <div class="persona-dist-bar-value">검증된 베테랑</div>
+        <div class="persona-dist-bar-mapping">→ 헤지펀드, 보험사, 자산운용사</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 8: SOLUTION -->
+<!-- ============================================ -->
+<section class="slide" id="slide-8">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">MARKET</span>
+    </div>
+    <div class="slide-page-num">08 / 17</div>
+  </div>
+
+  <div class="eyebrow">Solution · 4가지 혁신</div>
+  <div class="slide-title">환금성 없이 카지노급 도파민을<br>합법적으로 재현합니다.</div>
+
+  <div class="solution-grid">
+    <div class="solution-card">
+      <div class="solution-num">INNOVATION 01</div>
+      <div class="solution-title">환금성 없는 평판 자산 베팅</div>
+      <div class="solution-desc">
+        사용자는 본인의 평판(예측력)을 베팅. 적중 시 평판 회수, 실패 시 소멸.<br>
+        사행성 규제 완전 회피 + 카지노급 도파민 동시 구현. 한국 시장 최초.
+      </div>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-num">INNOVATION 02</div>
+      <div class="solution-title">예측력 + 레벨 분리 시스템</div>
+      <div class="solution-desc">
+        예측력(적중 능력) + 레벨(활동량)의 이중 트랙.<br>
+        고예측력-고레벨, 고예측력-저레벨 등 4가지 사용자 유형 모두 만족.
+      </div>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-num">INNOVATION 03</div>
+      <div class="solution-title">듀얼 트리거 시스템</div>
+      <div class="solution-desc">
+        메인: 예측 (고가치, 도파민) + 보조: 출석/퀴즈 (저가치, 일일 진입).<br>
+        토스의 "송금+만보기" 모델을 예측 도메인에 적용.
+      </div>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-num">INNOVATION 04</div>
+      <div class="solution-title">평판 데이터의 자산화</div>
+      <div class="solution-desc">
+        적중률·트랙레코드 = 시간이 만든 양도 불가 자산.<br>
+        후발주자 복제 불가 + 동시에 B2B 데이터 가치까지.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 9: COMMUNITY MECHANISM (신규) -->
+<!-- ============================================ -->
+<section class="slide" id="slide-9">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">MARKET</span>
+    </div>
+    <div class="slide-page-num">09 / 17</div>
+  </div>
+
+  <div class="eyebrow">Community Mechanism</div>
+  <div class="slide-title" style="margin-bottom: 28px;">폴마켓은 베팅 앱이 아니라, <span style="color: var(--primary);">한국형 예측 평판 커뮤니티</span>입니다.</div>
+
+  <div class="opening-quote">
+    <span class="strike">"혼자 예측하고 결과 확인하는 앱"</span><br>
+    <span class="keyword">→ "함께 의견 부딪히고 리그에서 경쟁하고 네임드를 팔로우하는 커뮤니티"</span>
+  </div>
+
+  <div class="community-grid">
+
+    <div class="mechanism-card">
+      <span class="section-label">SECTION 01</span>
+      <div class="section-title">5대 사회적 메커니즘</div>
+      <div class="mechanism-list">
+        <div class="mechanism-item">
+          <div class="mechanism-icon">💬</div>
+          <div class="mechanism-info">
+            <div class="mechanism-name">토론</div>
+            <div class="mechanism-detail">폴마다 분석 코멘트 + 댓글 — 견해 충돌과 학습</div>
+          </div>
+        </div>
+        <div class="mechanism-item">
+          <div class="mechanism-icon">🏆</div>
+          <div class="mechanism-info">
+            <div class="mechanism-name">경쟁</div>
+            <div class="mechanism-detail">리그 시스템 (10리그 × 30명) — 주간 승강전</div>
+          </div>
+        </div>
+        <div class="mechanism-item">
+          <div class="mechanism-icon">⭐</div>
+          <div class="mechanism-info">
+            <div class="mechanism-name">팔로우</div>
+            <div class="mechanism-detail">네임드 예측가 페이지 — 권위자 추종</div>
+          </div>
+        </div>
+        <div class="mechanism-item">
+          <div class="mechanism-icon">📤</div>
+          <div class="mechanism-info">
+            <div class="mechanism-name">자랑</div>
+            <div class="mechanism-detail">자동 공유 카드 — 카톡·X로 외부 바이럴</div>
+          </div>
+        </div>
+        <div class="mechanism-item">
+          <div class="mechanism-icon">🎖️</div>
+          <div class="mechanism-info">
+            <div class="mechanism-name">소속</div>
+            <div class="mechanism-detail">카테고리 정체성 — "환율왕", "코스피 마스터"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="interaction-card">
+      <span class="section-label">SECTION 02</span>
+      <div class="section-title" style="color: white;">하루의 사회적 인터랙션</div>
+      <div class="interaction-persona">📌 페르소나: 43세 직장인 (정보 검증 뷰어형)</div>
+      <div class="interaction-list">
+        <div class="interaction-item">
+          <div class="interaction-time">08:30</div>
+          <div class="interaction-content">
+            푸시 알림: <span class="highlight">"어제 단 댓글에 좋아요 8개"</span> → 앱 진입
+          </div>
+        </div>
+        <div class="interaction-item">
+          <div class="interaction-time">12:30</div>
+          <div class="interaction-content">
+            팔로우 중인 <span class="accent-color">"코스피 마스터"</span> 새 분석 알림 → 본인 의견과 비교
+          </div>
+        </div>
+        <div class="interaction-item">
+          <div class="interaction-time">15:00</div>
+          <div class="interaction-content">
+            본인 댓글에 <span class="highlight">"동의" 12개 + "반박" 3개</span> → 토론 활성화
+          </div>
+        </div>
+        <div class="interaction-item">
+          <div class="interaction-time">16:30</div>
+          <div class="interaction-content">
+            리그 순위 <span class="highlight">8위 → 6위 상승</span> 알림
+          </div>
+        </div>
+        <div class="interaction-item">
+          <div class="interaction-time">20:00</div>
+          <div class="interaction-content">
+            "오늘의 적중왕" 후보! → 카톡방 자동 공유 카드 → <span class="accent-color">친구 3명 반응</span>
+          </div>
+        </div>
+      </div>
+      <div class="interaction-summary">
+        하루 5회 사회적 인터랙션 발생.<br>
+        <strong>커뮤니티 활동만으로 D30 리텐션 25%+ 형성.</strong>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <span class="section-label">SECTION 03</span>
+      <div class="section-title">한국 커뮤니티의 다음 진화</div>
+      <div class="compare-table-wrapper">
+        <div class="compare-row header">
+          <div class="compare-existing">펨코·디시·MLBPARK</div>
+          <div class="compare-pollmarket">폴마켓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-existing">글쓰기 기반<br>(휘발적)</div>
+          <div class="compare-pollmarket">예측 기반<br>(정량 평가)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-existing">발화량 = 영향력<br>(목소리 큰 사람)</div>
+          <div class="compare-pollmarket">적중률 = 영향력<br>(잘 맞히는 사람)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-existing">닉네임 평판<br>(주관적)</div>
+          <div class="compare-pollmarket">적중률·레벨<br>(객관적 정량)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-existing">광고 BM만<br>(매출 천장)</div>
+          <div class="compare-pollmarket">광고 + 데이터 + 스폰서십 리그<br>(다층 BM)</div>
+        </div>
+      </div>
+      <div class="compare-conclusion">
+        한국 커뮤니티의 진화 카테고리를<br>
+        폴마켓이 선점합니다.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight-bar">
+    <div class="insight-bar-icon">⚡</div>
+    <div class="insight-bar-text">
+      <strong>커뮤니티가 작동하기에 데이터 인프라가 가능합니다.</strong>
+      사용자 풀의 사회적 락인 = 평판 자산의 시간 해자 = 후발주자가 복제 불가능한 데이터.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 10: HOOK MODEL -->
+<!-- ============================================ -->
+<section class="slide" id="slide-10">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">MARKET</span>
+    </div>
+    <div class="slide-page-num">10 / 17</div>
+  </div>
+
+  <div class="eyebrow">User Flow & Hook Model</div>
+  <div class="slide-title">"당신의 예측력을 증명하라"</div>
+  <div class="slide-subtitle">하루 5~8회 진입하는 강한 의존성 구조 — 인스타그램·틱톡 수준의 리텐션.</div>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 01</div>
+      <div class="flow-step-name">가입</div>
+      <div class="flow-step-time">1분</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 02</div>
+      <div class="flow-step-name">폴 탐색</div>
+      <div class="flow-step-time">1분</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 03</div>
+      <div class="flow-step-name">베팅</div>
+      <div class="flow-step-time">10초</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 04</div>
+      <div class="flow-step-name">결과 대기</div>
+      <div class="flow-step-time">24h</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 05</div>
+      <div class="flow-step-name">결과/보상</div>
+      <div class="flow-step-time">1분</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">STEP 06</div>
+      <div class="flow-step-name">자랑/누적</div>
+      <div class="flow-step-time">자율</div>
+    </div>
+  </div>
+
+  <div class="hook-section">
+    <table class="hook-table">
+      <thead>
+        <tr><th>HOOK 4단계</th><th>폴마켓 적용</th><th>강도</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trigger</strong></td>
+          <td>일 5~10회 푸시 + 내부 호기심</td>
+          <td class="strong">매우 강함</td>
+        </tr>
+        <tr>
+          <td><strong>Action</strong></td>
+          <td>13초 이내 마이크로 액션</td>
+          <td class="strong">마찰 최소</td>
+        </tr>
+        <tr>
+          <td><strong>Variable Reward</strong></td>
+          <td>3단계 시간차 보상 (즉시/지연/사회적)</td>
+          <td class="strong">카지노급</td>
+        </tr>
+        <tr>
+          <td><strong>Investment</strong></td>
+          <td>시간으로만 만들어지는 누적 자산</td>
+          <td class="strong">영구 락인</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="retention-card">
+      <div class="retention-card-title">리텐션 목표 (Hook 작동 시)</div>
+      <div class="retention-row">
+        <div class="retention-label">D1 리텐션</div>
+        <div class="retention-bars">
+          <div class="retention-bar-avg" style="width:35%"></div>
+          <div class="retention-bar-target" style="width:50%"></div>
+        </div>
+        <div class="retention-value">50%+</div>
+      </div>
+      <div class="retention-row">
+        <div class="retention-label">D7 리텐션</div>
+        <div class="retention-bars">
+          <div class="retention-bar-avg" style="width:18%"></div>
+          <div class="retention-bar-target" style="width:35%"></div>
+        </div>
+        <div class="retention-value">35%+</div>
+      </div>
+      <div class="retention-row">
+        <div class="retention-label">D30 리텐션</div>
+        <div class="retention-bars">
+          <div class="retention-bar-avg" style="width:8%"></div>
+          <div class="retention-bar-target" style="width:25%"></div>
+        </div>
+        <div class="retention-value">25%+</div>
+      </div>
+      <div style="font-size:11px; color:var(--text-secondary); margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        회색: 일반 앱 평균 · 녹색: 폴마켓 목표<br>
+        ※ D30 25%는 인스타그램·틱톡 수준
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 10: BM EVOLUTION -->
+<!-- ============================================ -->
+<section class="slide" id="slide-11">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">BUSINESS</span>
+    </div>
+    <div class="slide-page-num">11 / 17</div>
+  </div>
+
+  <div class="eyebrow">BM Evolution · 5단계 진화</div>
+  <div class="slide-title">광고 BM으로 시작해 데이터 인프라로 진화합니다.</div>
+  <div class="slide-subtitle">폴리마켓이 23억 달러 자본을 태워 만든 위치를, 우리는 자체 매출로 만듭니다.</div>
+
+  <table class="evolution-table">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>시점</th>
+        <th>DAU</th>
+        <th>메인 BM</th>
+        <th>매출 단계</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="phase-num">01</td>
+        <td>Y1</td>
+        <td>0~3만</td>
+        <td class="phase-name">광고 + CPA</td>
+        <td class="revenue">연 2~10억</td>
+      </tr>
+      <tr>
+        <td class="phase-num">02</td>
+        <td>Y2</td>
+        <td>3~10만</td>
+        <td class="phase-name">+ 스폰서십 리그 + 구독</td>
+        <td class="revenue">연 40~100억</td>
+      </tr>
+      <tr>
+        <td class="phase-num">03</td>
+        <td>Y3</td>
+        <td>10~30만</td>
+        <td class="phase-name">+ 데이터 라이선싱</td>
+        <td class="revenue">연 200~500억</td>
+      </tr>
+      <tr>
+        <td class="phase-num">04</td>
+        <td>Y4~5</td>
+        <td>30~70만</td>
+        <td class="phase-name">+ AI 학습 데이터</td>
+        <td class="revenue">연 500~1,500억</td>
+      </tr>
+      <tr>
+        <td class="phase-num">05</td>
+        <td>Y5+</td>
+        <td>70만+</td>
+        <td class="phase-name">+ 글로벌 라이선싱</td>
+        <td class="revenue">연 2,000억+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="donut-section">
+    <div class="donut-card">
+      <div class="donut-title">Y1 매출 구성 (광고 중심)</div>
+      <canvas id="donut-y1" class="donut-canvas"></canvas>
+      <div class="donut-legend">광고 95% · 기타 5%</div>
+    </div>
+    <div class="donut-card" style="background:#191F28; color:white;">
+      <div class="donut-title">Y5 매출 구성 (데이터 중심)</div>
+      <canvas id="donut-y5" class="donut-canvas"></canvas>
+      <div class="donut-legend" style="color:rgba(255,255,255,0.7);">광고 25% · 스폰서십 리그 15% · 구독 10% · 데이터 50%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 11: DATA BUYERS -->
+<!-- ============================================ -->
+<section class="slide" id="slide-12">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">BUSINESS</span>
+    </div>
+    <div class="slide-page-num">12 / 17</div>
+  </div>
+
+  <div class="eyebrow">Data Infrastructure · 6대 구매자</div>
+  <div class="slide-title">누가, 무엇을, 왜, 얼마에 구매하는가.</div>
+
+  <div class="buyers-grid">
+    <div class="buyer-card">
+      <div class="buyer-icon">01</div>
+      <div class="buyer-name">헤지펀드</div>
+      <div class="buyer-detail">시장 심리 인덱스, 실시간 API</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">0.5% 알파 = 50억</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">펀드당 2~5억</span></div>
+      <div class="buyer-revenue">연 30~70억</div>
+    </div>
+
+    <div class="buyer-card">
+      <div class="buyer-icon">02</div>
+      <div class="buyer-name">증권사</div>
+      <div class="buyer-detail">코호트 마케팅 데이터</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">CAC 60% 절감</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">증권사당 1~3억</span></div>
+      <div class="buyer-revenue">연 50~100억</div>
+    </div>
+
+    <div class="buyer-card">
+      <div class="buyer-icon">03</div>
+      <div class="buyer-name">미디어</div>
+      <div class="buyer-detail">인덱스, 독점 칼럼</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">시그너처 콘텐츠</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">매체당 0.5~2억</span></div>
+      <div class="buyer-revenue">연 25~70억</div>
+    </div>
+
+    <div class="buyer-card">
+      <div class="buyer-icon">04</div>
+      <div class="buyer-name">AI 회사</div>
+      <div class="buyer-detail">학습 데이터셋, API</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">한국 특화 AI</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">회사당 3~20억</span></div>
+      <div class="buyer-revenue">연 50~200억</div>
+    </div>
+
+    <div class="buyer-card">
+      <div class="buyer-icon">05</div>
+      <div class="buyer-name">정치/정책</div>
+      <div class="buyer-detail">선거 예측, 정책 효과</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">여론조사보다 정확</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">기관당 0.5~3억</span></div>
+      <div class="buyer-revenue">연 30~80억</div>
+    </div>
+
+    <div class="buyer-card">
+      <div class="buyer-icon">06</div>
+      <div class="buyer-name">핀테크/보험</div>
+      <div class="buyer-detail">산업별 맞춤 데이터</div>
+      <div class="buyer-row"><span class="buyer-row-label">왜?</span><span class="buyer-row-value">시장 리스크 분석</span></div>
+      <div class="buyer-row"><span class="buyer-row-label">가격</span><span class="buyer-row-value">회사당 0.5~3억</span></div>
+      <div class="buyer-revenue">연 30~80억</div>
+    </div>
+  </div>
+
+  <div class="buyers-total">
+    <div>
+      <div class="buyers-total-label">Y5 데이터 사업 매출 잠재력</div>
+      <div style="font-size:11px; opacity:0.7; margin-top:4px;">★ 폴리마켓의 작전 노이즈 vs 폴마켓의 깨끗한 데이터 — 환금성 없으므로 작전 동기 부재</div>
+    </div>
+    <div class="buyers-total-value">연 약 370억</div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 12: GTM -->
+<!-- ============================================ -->
+<section class="slide" id="slide-13">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">BUSINESS</span>
+    </div>
+    <div class="slide-page-num">13 / 17</div>
+  </div>
+
+  <div class="eyebrow">Go-to-Market</div>
+  <div class="slide-title">무자본 바이럴 + 도메인 강점으로<br>12개월 DAU 30,000.</div>
+
+  <div class="gtm-phases">
+    <div class="gtm-phase">
+      <div class="gtm-phase-num">PHASE 01</div>
+      <div class="gtm-phase-period">M0~M3 · 기반 구축</div>
+      <div class="gtm-phase-dau">DAU 0 → 500</div>
+      <ul class="gtm-phase-list">
+        <li>베타 클로즈드 30명</li>
+        <li>창업자 X 적중률 일지</li>
+        <li>주간 인포그래픽 시리즈</li>
+        <li>법무 자문 + TIPS 컨택</li>
+      </ul>
+    </div>
+
+    <div class="gtm-phase">
+      <div class="gtm-phase-num">PHASE 02</div>
+      <div class="gtm-phase-period">M4~M6 · 콘텐츠 확산</div>
+      <div class="gtm-phase-dau">500 → 5,000</div>
+      <ul class="gtm-phase-list">
+        <li>AI vs 집단지성 시리즈</li>
+        <li>경제 유튜버 100명 컨설팅</li>
+        <li>경제 커뮤니티 시딩</li>
+        <li>사후 분석 콘텐츠 24h</li>
+      </ul>
+    </div>
+
+    <div class="gtm-phase">
+      <div class="gtm-phase-num">PHASE 03</div>
+      <div class="gtm-phase-period">M7~M9 · 화제성 폭발</div>
+      <div class="gtm-phase-dau">5,000 → 15,000</div>
+      <ul class="gtm-phase-list">
+        <li>Tier 2 유튜버 협업</li>
+        <li>첫 미디어 인용</li>
+        <li>시범 스폰서십 리그 1회</li>
+        <li>X 자동 봇 + 개인 계정</li>
+      </ul>
+    </div>
+
+    <div class="gtm-phase">
+      <div class="gtm-phase-num">PHASE 04</div>
+      <div class="gtm-phase-period">M10~M12 · 본격 성장</div>
+      <div class="gtm-phase-dau">15,000 → 30,000</div>
+      <ul class="gtm-phase-list">
+        <li>Tier 1 유튜버 (슈카월드급)</li>
+        <li>첫 후원 스폰서십 리그</li>
+        <li>코프로모션 1~2건</li>
+        <li>미디어 정기 인용</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div style="font-size:14px; font-weight:700; margin-bottom:12px; color:var(--text-secondary); letter-spacing:1px;">5대 무자본 바이럴 메커니즘</div>
+    <div class="viral-grid">
+      <div class="viral-item">
+        <div class="viral-num">01</div>
+        <div class="viral-title">AI vs 집단지성</div>
+        <div class="viral-desc">미디어 인용 유발</div>
+      </div>
+      <div class="viral-item">
+        <div class="viral-num">02</div>
+        <div class="viral-title">주간 인포그래픽</div>
+        <div class="viral-desc">자동 매체 인용</div>
+      </div>
+      <div class="viral-item">
+        <div class="viral-num">03</div>
+        <div class="viral-title">자동 공유 카드</div>
+        <div class="viral-desc">사용자당 30~50명 노출</div>
+      </div>
+      <div class="viral-item">
+        <div class="viral-num">04</div>
+        <div class="viral-title">유튜버 데이터</div>
+        <div class="viral-desc">인용 1회 5,000만원 효과</div>
+      </div>
+      <div class="viral-item">
+        <div class="viral-num">05</div>
+        <div class="viral-title">의외 적중 스토리</div>
+        <div class="viral-desc">자연 커뮤니티 공유</div>
+      </div>
+    </div>
+    <div style="text-align:right; font-size:12px; color:var(--text-secondary); margin-top:12px;">
+      ※ 12개월 마케팅 비용: 누적 3,000~5,000만원 (월 평균 300~400만원)
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 13: FINANCIALS -->
+<!-- ============================================ -->
+<section class="slide" id="slide-14">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">BUSINESS</span>
+    </div>
+    <div class="slide-page-num">14 / 17</div>
+  </div>
+
+  <div class="eyebrow">Financial Projection · 5년 비전</div>
+  <div class="slide-title">Y2 흑자 전환, Y3 매출 200억, Y5 매출 970억</div>
+
+  <table class="financial-table">
+    <thead>
+      <tr>
+        <th>항목</th>
+        <th>Y1</th>
+        <th>Y2</th>
+        <th>Y3</th>
+        <th>Y4 (추정)</th>
+        <th>Y5 (추정)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>평균 DAU</td>
+        <td>7,700</td>
+        <td>62,500</td>
+        <td>215,000</td>
+        <td>450,000</td>
+        <td>700,000</td>
+      </tr>
+      <tr>
+        <td>MAU 추정</td>
+        <td>27,000</td>
+        <td>220,000</td>
+        <td>750,000</td>
+        <td>1,500,000</td>
+        <td>2,400,000</td>
+      </tr>
+      <tr>
+        <td>ARPDAU</td>
+        <td>80원</td>
+        <td>170원</td>
+        <td>250원</td>
+        <td>320원</td>
+        <td>380원</td>
+      </tr>
+      <tr class="row-revenue">
+        <td>연 매출</td>
+        <td>2.2억</td>
+        <td>40억</td>
+        <td>199억</td>
+        <td>525억</td>
+        <td>970억</td>
+      </tr>
+      <tr>
+        <td>연 비용</td>
+        <td>4.7억</td>
+        <td>12.5억</td>
+        <td>28.5억</td>
+        <td>80억</td>
+        <td>160억</td>
+      </tr>
+      <tr class="row-profit">
+        <td>연 영업이익</td>
+        <td>-2.4억</td>
+        <td>+28억</td>
+        <td>+170억</td>
+        <td>+445억</td>
+        <td>+810억</td>
+      </tr>
+      <tr>
+        <td>영업이익률</td>
+        <td>-</td>
+        <td>69%</td>
+        <td>86%</td>
+        <td>85%</td>
+        <td>83%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:24px;">
+    <div style="font-size:13px; font-weight:700; color:var(--text-secondary); letter-spacing:1px; margin-bottom:12px;">정직한 시나리오 비교</div>
+    <table class="scenario-table">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th class="col-conservative">보수 (가능성 50%)</th>
+          <th class="col-base">일반 (가능성 30%) ★ 제시 수치</th>
+          <th class="col-bull">이상 (가능성 20%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Y3 매출</td>
+          <td class="col-conservative">100억</td>
+          <td class="col-base">200억</td>
+          <td class="col-bull">350억</td>
+        </tr>
+        <tr>
+          <td>Y3 영업이익</td>
+          <td class="col-conservative">60억</td>
+          <td class="col-base">170억</td>
+          <td class="col-bull">300억</td>
+        </tr>
+        <tr>
+          <td>Y5 매출</td>
+          <td class="col-conservative">500억</td>
+          <td class="col-base">970억</td>
+          <td class="col-bull">1,500억</td>
+        </tr>
+        <tr>
+          <td>Y5 영업이익</td>
+          <td class="col-conservative">350억</td>
+          <td class="col-base">810억</td>
+          <td class="col-bull">1,250억</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 14: DEFENSIBILITY -->
+<!-- ============================================ -->
+<section class="slide" id="slide-15">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">BUSINESS</span>
+    </div>
+    <div class="slide-page-num">15 / 17</div>
+  </div>
+
+  <div class="eyebrow">Winning Points · 5대 진입 장벽</div>
+  <div class="slide-title">6~12개월 선점이 영구 해자가 됩니다.</div>
+
+  <div class="defense-grid">
+    <div class="defense-card">
+      <div class="defense-num">WIN 01</div>
+      <div class="defense-title">인간 6대 욕망 동시 자극</div>
+      <div class="defense-desc">
+        인스타 3개, 게임 2개, 카지노 3개 vs <strong>폴마켓 6개 모두</strong>.<br>
+        통제감 + 인정 + 비교 + 도파민 + 손실회피 + 소속감.<br>
+        본능 기반 사업의 영구성.
+      </div>
+    </div>
+
+    <div class="defense-card" style="border-left-color:var(--accent);">
+      <div class="defense-num" style="color:var(--accent);">WIN 02</div>
+      <div class="defense-title">평판 자산의 시간 기반 해자</div>
+      <div class="defense-desc">
+        사용자의 적중률·트랙레코드는 <strong>양도 불가능</strong>.<br>
+        후발주자가 동일 BM·UI 복제 가능해도 누적 자산은 복제 불가.<br>
+        펨코 5년 레벨이 다른 커뮤니티로 안 옮겨가는 것과 같은 원리.
+      </div>
+    </div>
+
+    <div class="defense-card" style="border-left-color:var(--success);">
+      <div class="defense-num" style="color:var(--success);">WIN 03</div>
+      <div class="defense-title">환금성 분리 = 규제 안전 + 데이터 가치</div>
+      <div class="defense-desc">
+        사행성·게임산업법 모두에서 자유. 사업 중단 리스크 0.<br>
+        동시에 작전 노이즈 없는 깨끗한 데이터 = B2B 가치 더 높음.<br>
+        Polymarket이 CFTC와 마찰 빚는 동안 우리는 자유 확장.
+      </div>
+    </div>
+
+    <div class="defense-card" style="border-left-color:var(--danger);">
+      <div class="defense-num" style="color:var(--danger);">WIN 04</div>
+      <div class="defense-title">창업자 도메인 강점 + AI 레버리지</div>
+      <div class="defense-desc">
+        야핏무브 검증된 광고 BM 운영 노하우.<br>
+        AI 도구 적극 활용으로 4인 팀이 15~20인 산출.<br>
+        영업이익률 75~85% 달성 가능.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px; background:white; border-radius:16px; padding:24px;">
+    <div style="font-size:18px; font-weight:800; margin-bottom:16px;">WIN 05. 데이터 인프라 진화 경로 — 매출 천장의 본질적 확장</div>
+    <table class="barriers-table" style="margin-top:0;">
+      <thead>
+        <tr>
+          <th>진입 장벽 종류</th>
+          <th style="text-align:center;">기술</th>
+          <th style="text-align:center;">자본</th>
+          <th style="text-align:center;">시간</th>
+          <th style="text-align:center;">노하우</th>
+          <th style="text-align:center;">네트워크</th>
+          <th style="text-align:center;">데이터 자산</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>강도</strong></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-low">낮음</span></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-mid">중간</span></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-vhigh">매우 높음</span></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-high">높음</span></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-high">강함</span></td>
+          <td style="text-align:center;"><span class="barrier-strength barrier-vhigh">매우 높음</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 15: ROADMAP -->
+<!-- ============================================ -->
+<section class="slide" id="slide-16">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">FUNDING</span>
+    </div>
+    <div class="slide-page-num">16 / 17</div>
+  </div>
+
+  <div class="eyebrow">Roadmap & Funding</div>
+  <div class="slide-title">6.5억으로 18개월 런웨이.<br>BEP 후 시리즈 A는 글로벌 진출 가속용.</div>
+
+  <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-top:24px;">
+    <div>
+      <div style="font-size:13px; font-weight:700; color:var(--text-secondary); letter-spacing:1px; margin-bottom:12px;">18개월 로드맵</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-month">M0-M3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">MVP 출시 + 베타 30명</div>
+          </div>
+          <div class="timeline-funding">자기자본 1.5억</div>
+        </div>
+        <div class="timeline-item milestone">
+          <div class="timeline-month">M3</div>
+          <div class="timeline-content">
+            <div class="timeline-title">TIPS 선정</div>
+          </div>
+          <div class="timeline-funding">+5억 확보</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-month">M6</div>
+          <div class="timeline-content">
+            <div class="timeline-title">DAU 5,000 / ARPDAU 70원</div>
+          </div>
+          <div class="timeline-funding">-</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-month">M9</div>
+          <div class="timeline-content">
+            <div class="timeline-title">첫 시범 스폰서십 리그 / DAU 15,000</div>
+          </div>
+          <div class="timeline-funding">-</div>
+        </div>
+        <div class="timeline-item milestone">
+          <div class="timeline-month">M12</div>
+          <div class="timeline-content">
+            <div class="timeline-title" style="color:var(--accent); font-weight:800;">★ BEP 도달 / DAU 30,000</div>
+            <div class="timeline-note">핵심 변곡점 — 흑자 운영 시작</div>
+          </div>
+          <div class="timeline-funding">-</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-month">M15</div>
+          <div class="timeline-content">
+            <div class="timeline-title">시리즈 A 라운드 (선택)</div>
+          </div>
+          <div class="timeline-funding">+30~50억</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-month">M16</div>
+          <div class="timeline-content">
+            <div class="timeline-title">일본·대만 베타 출시</div>
+          </div>
+          <div class="timeline-funding">-</div>
+        </div>
+        <div class="timeline-item milestone">
+          <div class="timeline-month">M18</div>
+          <div class="timeline-content">
+            <div class="timeline-title" style="color:var(--success); font-weight:800;">★ 첫 헤지펀드 무료 트라이얼</div>
+            <div class="timeline-note">데이터 사업 본격 시작</div>
+          </div>
+          <div class="timeline-funding">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:13px; font-weight:700; color:var(--text-secondary); letter-spacing:1px; margin-bottom:12px;">자금 조달 단계</div>
+      <table class="funding-table">
+        <thead>
+          <tr>
+            <th>시점</th>
+            <th>금액</th>
+            <th>출처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>M0</td>
+            <td class="amount">1.5억</td>
+            <td>자기자본 + 예비창업패키지</td>
+          </tr>
+          <tr>
+            <td>M3-M6</td>
+            <td class="amount">5억</td>
+            <td>TIPS</td>
+          </tr>
+          <tr class="row-current">
+            <td><strong>현재</strong></td>
+            <td class="amount" style="font-size:18px;">3억</td>
+            <td><strong>시리즈 시드 (모집중)</strong></td>
+          </tr>
+          <tr>
+            <td>M12-M15</td>
+            <td class="amount">30~50억</td>
+            <td>시리즈 A (선택)</td>
+          </tr>
+          <tr>
+            <td>M22-M27</td>
+            <td class="amount">100~200억</td>
+            <td>시리즈 B (선택)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:linear-gradient(135deg, #3182F6, #1A5FCC); color:white; padding:24px; border-radius:16px; margin-top:20px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; opacity:0.8; margin-bottom:8px;">SEED ROUND TERMS</div>
+        <div style="font-size:14px; line-height:2;">
+          <div style="display:flex; justify-content:space-between;"><span>모집액</span><strong>3억원</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Pre-money 평가</span><strong>17~27억원</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>지분 희석</span><strong>10~15%</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>런웨이</span><strong>18개월 (BEP 도달)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PAGE 16: EXIT -->
+<!-- ============================================ -->
+<section class="slide" id="slide-17">
+  <div class="slide-header">
+    <div class="slide-meta">
+      <div class="slide-logo">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <rect width="48" height="48" rx="12" fill="#3182F6"/>
+          <path d="M14 12 L14 36 M14 12 L26 12 Q33 12 33 19 Q33 26 26 26 L14 26" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M30 32 L34 28 L38 32" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="name">폴마켓</span>
+      </div>
+      <span class="slide-section-tag">FUNDING</span>
+    </div>
+    <div class="slide-page-num">17 / 17</div>
+  </div>
+
+  <div class="eyebrow">Exit Strategy</div>
+  <div class="slide-title">5,800억~9,700억의 인수 또는 IPO</div>
+  <div class="slide-subtitle">ICE의 폴리마켓 인수 패턴이 우리의 정직한 벤치마크입니다.</div>
+
+  <div class="exit-grid">
+    <div class="exit-card">
+      <div class="exit-num">SCENARIO 01</div>
+      <div class="exit-title">글로벌 거래소·금융 인프라 인수</div>
+      <div class="exit-detail">
+        시점: Y4~5<br><br>
+        참고: ICE의 폴리마켓 20억 달러 투자 (90억 달러 밸류)<br><br>
+        잠재 인수자: KRX, JPX, Bloomberg, Refinitiv, ICE
+      </div>
+      <div class="exit-value">5,800억<br>~9,700억</div>
+    </div>
+
+    <div class="exit-card featured">
+      <div class="exit-num">SCENARIO 02</div>
+      <div class="exit-title">미디어·AI 회사 인수</div>
+      <div class="exit-detail">
+        시점: Y3~4 (조기 Exit 가능)<br><br>
+        참고: Grok이 폴리마켓 인사이트 통합<br><br>
+        잠재 인수자: 네이버, 카카오, OpenAI, Anthropic, Google, Bloomberg
+      </div>
+      <div class="exit-value">2,000억<br>~5,000억</div>
+    </div>
+
+    <div class="exit-card">
+      <div class="exit-num">SCENARIO 03</div>
+      <div class="exit-title">IPO</div>
+      <div class="exit-detail">
+        시점: Y5+<br><br>
+        Y5 매출 970억, 영업이익 810억 시점<br>
+        매출 멀티플 6~10배<br><br>
+        한국 코스닥 또는 미국 나스닥
+      </div>
+      <div class="exit-value">5,800억<br>~9,700억</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <div style="font-size:13px; font-weight:700; color:var(--text-secondary); letter-spacing:1px; margin-bottom:12px;">시드 투자자 ROI 시뮬레이션 (시드 10% 지분, 후속 라운드 희석 반영)</div>
+    <table class="roi-table">
+      <thead>
+        <tr>
+          <th>시나리오</th>
+          <th>Exit 시점</th>
+          <th>Exit 가치</th>
+          <th>시드 가치 (희석 후)</th>
+          <th>ROI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>보수</td>
+          <td>Y4 인수</td>
+          <td>2,000억</td>
+          <td>100억</td>
+          <td class="roi-value">33배</td>
+        </tr>
+        <tr>
+          <td><strong>일반</strong></td>
+          <td><strong>Y5 인수/IPO</strong></td>
+          <td><strong>6,000억</strong></td>
+          <td><strong>200억</strong></td>
+          <td class="roi-value" style="font-size:22px;">67배</td>
+        </tr>
+        <tr>
+          <td>이상</td>
+          <td>Y5+ IPO</td>
+          <td>9,700억</td>
+          <td>350억</td>
+          <td class="roi-value">117배</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- NAVIGATION -->
+<!-- ============================================ -->
+<div class="nav-container">
+  <button class="nav-btn" onclick="prevSlide()">←</button>
+  <div class="nav-info"><span id="current-page">1</span> / 17</div>
+  <button class="nav-btn" onclick="nextSlide()">→</button>
+</div>
+
+<script>
+// 도넛 차트 (Y1)
+const ctxY1 = document.getElementById('donut-y1');
+if (ctxY1) {
+  new Chart(ctxY1, {
+    type: 'doughnut',
+    data: {
+      labels: ['광고', '기타'],
+      datasets: [{
+        data: [95, 5],
+        backgroundColor: ['#3182F6', '#E5E8EB'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '65%',
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+// 도넛 차트 (Y5)
+const ctxY5 = document.getElementById('donut-y5');
+if (ctxY5) {
+  new Chart(ctxY5, {
+    type: 'doughnut',
+    data: {
+      labels: ['광고', '스폰서십 리그', '구독', '데이터'],
+      datasets: [{
+        data: [25, 15, 10, 50],
+        backgroundColor: ['#3182F6', '#FF7A00', '#00C896', '#FFFFFF'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '65%',
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+// 슬라이드 네비게이션
+let currentSlide = 1;
+const totalSlides = 17;
+
+function goToSlide(n) {
+  currentSlide = Math.max(1, Math.min(totalSlides, n));
+  document.getElementById(`slide-${currentSlide}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('current-page').textContent = currentSlide;
+}
+
+function nextSlide() { goToSlide(currentSlide + 1); }
+function prevSlide() { goToSlide(currentSlide - 1); }
+
+// 키보드 네비게이션
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault();
+    nextSlide();
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    prevSlide();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    goToSlide(1);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    goToSlide(totalSlides);
+  }
+});
+
+// 스크롤로 현재 페이지 감지
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+      const slideId = entry.target.id;
+      const num = parseInt(slideId.split('-')[1]);
+      currentSlide = num;
+      document.getElementById('current-page').textContent = num;
+    }
+  });
+}, { threshold: [0.5] });
+
+document.querySelectorAll('.slide').forEach(slide => observer.observe(slide));
+</script>
+
+</body>
+</html>
